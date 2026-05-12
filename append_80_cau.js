@@ -1,0 +1,96 @@
+import fs from "fs";
+
+// Generate 40 for C1, 40 for C2 (Total 80 as requested)
+const c1New = [
+  "đồ si bây giờ đắt ngang đồ mới r :))",
+  "mùi đặc trưng của đồ cũ ngửi hơi rén",
+  "sợ mua nhầm hàng fake giá cao",
+  "k rành check cond đồ nên sợ hớ",
+  "lười đi lựa lắm, bới mệt nghỉ",
+  "size toàn to chà bá khó mặc v",
+  "đi mua online sợ mặc không vừa lại không cho đổi",
+  "phải có người quen rành đồ si dắt đi mới dám mua",
+  "mua về giặt tẩy mệt xỉu :(((",
+  "mấy shop si hay chém giá newbie",
+  "ngại mặc đồ người khác đã mặc",
+  "sợ dính bệnh ngoài da th",
+  "không biết shop nào bán đồ uy tín",
+  "đồ si HN ít style mình thích",
+  "form Tây mặc lên toàn bị bơi",
+  "upcycle đồ phức tạp k biết làm",
+  "lâu lâu mới có thời gian lội shop",
+  "phòng bé k có chỗ xử lý đồ si",
+  "thích đồ si nhưng chưa tìm đc shop chân ái",
+  "shop chụp ảnh ảo lừa tình",
+  "tiền ship online đôi khi đắt quá",
+  "săn sale mua đồ mới thấy tiện hơn",
+  "sợ bị bạn bè bảo là ki bo",
+  "sợ mang tiếng mặc đồ cũ :v",
+  "hàng si tuyển giờ đắt lòi",
+  "chất liệu nhiều cái sờ chán lắm",
+  "không rành giá thị trường",
+  "bị ngợp vì vô shop đồ lộn xộn",
+  "mua xong k biết phối lại vứt xó",
+  "bị lừa một lần mua online nên cạch",
+  "không biết cách giặt đồ len si",
+  "sợ gặp đồ dính vía xấu :))",
+  "nhà k có máy sấy giặt đồ si mùa nồm chua lắm",
+  "đồ rẻ thì cond tệ, đồ cond ngon thì đắt",
+  "cứ đắn đo mãi vì đồ cũ k đc hoàn hảo",
+  "hỏi shop toàn kêu inbox báo giá ghét ghê",
+  "shop hay giấu lỗi của đồ",
+  "mấy khu đồ si xa nhà lười đi",
+  "không có bạn đi lội cùng",
+  "đồ si auth hay fake lộn xộn khó check"
+];
+
+const c2New = [
+  "có app nào tiện như shopee thì tui mua liền",
+  "shop giặt sấy thơm tho đi r bán",
+  "cho đổi size nếu mua online thì ngon",
+  "có group review shop uy tín thì đỡ",
+  "làm bảng đo size cm cho chuẩn vào",
+  "ai đó lên clip hướng dẫn check đồ cho newbie đi",
+  "giá sinh viên xíu là hốt lẹ",
+  "chụp ảnh rõ mấy cái lỗi đồ để ngta còn biết",
+  "mở hội chợ đồ si nhiều lên",
+  "có chỗ tư vấn phối đồ si luôn thì tuyệt",
+  "shop bớt ảo giá lại dùm",
+  "có thêm tính năng báo hàng mới theo size",
+  "dịch vụ giặt đồ si chuyên nghiệp giá rẻ xíu",
+  "thanh toán qua app có bảo lãnh tiền",
+  "giáo dục thêm về lợi ích môi trường cho gen z",
+  "bán đồ si theo set phối sẵn đi :)))",
+  "ai đó tạo bản đồ các shop si HN đi",
+  "review thực tế nhiều hơn k seeder",
+  "shop nên phân loại theo style cho dễ tìm",
+  "giảm ship hoặc freeship là duyệt",
+  "có chính sách pass lại đồ si của shop đó luôn",
+  "shop tự check auth r dán tem bảo hành đi",
+  "có dịch vụ thuê quần áo hằng ngày",
+  "minh bạch giá cả, đừng bắt inbox",
+  "mở shop ở mấy quận có nhiều trường đh",
+  "tổ chức workshop dạy upcycle",
+  "làm cái thẻ tích điểm cho đồ si",
+  "bớt định kiến về đồ cũ đi",
+  "có chứng nhận vệ sinh xíu là ngta mua ầm ầm",
+  "gợi ý luôn 2 3 cách mix match cho 1 món",
+  "thêm dịch vụ chỉnh sửa size tại shop",
+  "có group gom đơn mua chung cho rẻ",
+  "mấy tiktoker làm video hướng dẫn chọn đồ đi",
+  "chính sách tích điểm đổi đồ cũ lấy đồ si",
+  "bán thêm đồ si phong cách basic dễ mặc",
+  "shop decor đẹp đẹp xíu vô mua cho sướng",
+  "có dịch vụ giặt thơm đồ si tại shop",
+  "giảm giá mạnh cho sinh viên mang thẻ hs",
+  "có công cụ check giá đồ si thị trường",
+  "tạo cộng đồng gen z share tip đồ si"
+];
+
+const q1 = fs.readFileSync("open-q1.txt", "utf-8").split("\n").map(l => l.trim());
+const q2 = fs.readFileSync("open-q2.txt", "utf-8").split("\n").map(l => l.trim());
+
+fs.writeFileSync("open-q1.txt", [...q1, ...c1New].join("\n"));
+fs.writeFileSync("open-q2.txt", [...q2, ...c2New].join("\n"));
+
+console.log("Appended 80 new sentences!");

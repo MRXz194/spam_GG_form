@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GForm AutoFill — BBN Survey Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <div class="app">
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">BBN AutoFill</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-tab="profiles">
+          <span class="nav-icon">👤</span> Profiles
+        </button>
+        <button class="nav-item" data-tab="control">
+          <span class="nav-icon">🎛️</span> Điều khiển
+        </button>
+        <button class="nav-item" data-tab="openq">
+          <span class="nav-icon">📝</span> Câu hỏi mở
+        </button>
+        <button class="nav-item" data-tab="logs">
+          <span class="nav-icon">📋</span> Logs
+        </button>
+      </nav>
+      <div class="sidebar-status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Đang chờ</span>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main">
+
+      <!-- ── DASHBOARD TAB ── -->
+      <div class="tab-pane active" id="tab-dashboard">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p class="page-subtitle">Tổng quan tiến trình thu thập dữ liệu BBN</p>
+        </div>
+
+        <!-- Stats cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg,#6366f1,#818cf8)">📨</div>
+            <div class="stat-body">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Tổng đã gửi</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg,#22c55e,#4ade80)">✅</div>
+            <div class="stat-body">
+              <div class="stat-value" id="statSuccess">0</div>
+              <div class="stat-label">Thành công</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg,#ef4444,#f87171)">❌</div>
+            <div class="stat-body">
+              <div class="stat-value" id="statFail">0</div>
+              <div class="stat-label">Thất bại</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg,#f59e0b,#fbbf24)">⚡</div>
+            <div class="stat-body">
+              <div class="stat-value" id="statRate">0%</div>
+              <div class="stat-label">Tỷ lệ thành công</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile distribution -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Phân bố theo Profile</h2>
+          </div>
+          <div class="profile-bars" id="profileBars">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Live activity feed -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Hoạt động gần đây</h2>
+            <span class="badge badge-live" id="liveBadge">LIVE</span>
+          </div>
+          <div class="activity-feed" id="activityFeed">
+            <div class="activity-empty">Chưa có hoạt động. Chạy batch để bắt đầu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILES TAB ── -->
+      <div class="tab-pane" id="tab-profiles">
+        <div class="page-header">
+          <h1>Quản lý Profiles</h1>
+          <p class="page-subtitle">Cấu hình đặc điểm và điểm Likert cho từng hồ sơ respondent</p>
+        </div>
+        <div class="profiles-grid" id="profilesGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- ── CONTROL TAB ── -->
+      <div class="tab-pane" id="tab-control">
+        <div class="page-header">
+          <h1>Điều khiển Batch</h1>
+          <p class="page-subtitle">Cấu hình và chạy batch submission</p>
+        </div>
+
+        <div class="control-layout">
+          <div class="control-form card">
+            <div class="card-header"><h2 class="card-title">⚙️ Cấu hình</h2></div>
+
+            <div class="form-group">
+              <label class="form-label">Số lượng responses</label>
+              <div class="input-row">
+                <input type="number" id="cfgCount" class="form-input" value="50" min="1" max="1000" />
+                <div class="quick-btns">
+                  <button class="quick-btn" onclick="setCount(20)">20</button>
+                  <button class="quick-btn" onclick="setCount(50)">50</button>
+                  <button class="quick-btn" onclick="setCount(100)">100</button>
+                  <button class="quick-btn" onclick="setCount(200)">200</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label class="form-label">Độ nhiễu (Noise Level)</label>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="useAdvancedNoise" onchange="toggleNoiseMode()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Random tỉ lệ %</span>
+                </label>
+              </div>
+
+              <!-- Simple Slider Mode -->
+              <div id="simpleNoiseMode">
+                <div class="slider-row">
+                  <input type="range" id="cfgNoise" min="0" max="2" step="0.5" value="1" class="slider" oninput="updateNoiseLabel(this.value)" />
+                  <span class="slider-label" id="noiseLabel">1 — Tự nhiên</span>
+                </div>
+                <div class="slider-help">Kéo để chọn mức độ nhiễu cố định (100%)</div>
+              </div>
+
+              <!-- Advanced Weight Mode -->
+              <div id="advancedNoiseMode" class="hidden">
+                <div class="noise-dist-grid">
+                  <div class="noise-dist-item">
+                    <span class="noise-label">0 (Gốc)</span>
+                    <input type="number" id="noise-00" class="form-input-sm" value="0" min="0" max="100" oninput="updateNoiseTotal()" />
+                  </div>
+                  <div class="noise-dist-item">
+                    <span class="noise-label">0.5 (Ít)</span>
+                    <input type="number" id="noise-05" class="form-input-sm" value="50" min="0" max="100" oninput="updateNoiseTotal()" />
+                  </div>
+                  <div class="noise-dist-item">
+                    <span class="noise-label">1.0 (Vừa)</span>
+                    <input type="number" id="noise-10" class="form-input-sm" value="30" min="0" max="100" oninput="updateNoiseTotal()" />
+                  </div>
+                  <div class="noise-dist-item">
+                    <span class="noise-label">1.5 (Cao)</span>
+                    <input type="number" id="noise-15" class="form-input-sm" value="20" min="0" max="100" oninput="updateNoiseTotal()" />
+                  </div>
+                  <div class="noise-dist-item">
+                    <span class="noise-label">2.0 (Max)</span>
+                    <input type="number" id="noise-20" class="form-input-sm" value="0" min="0" max="100" oninput="updateNoiseTotal()" />
+                  </div>
+                </div>
+                <div class="weight-total" id="noiseTotal">Tổng: <span>100</span>%</div>
+                <div class="slider-help">Tổng tỷ lệ các mức phải bằng 100%</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Khoảng Delay giữa submissions (ms)</label>
+              <div class="input-row">
+                <input type="number" id="cfgDelayMin" class="form-input" value="1000" min="300" max="60000" placeholder="Min" />
+                <span style="color:var(--text-muted)">–</span>
+                <input type="number" id="cfgDelayMax" class="form-input" value="3000" min="300" max="60000" placeholder="Max" />
+                <div class="quick-btns">
+                  <button class="quick-btn" onclick="setDelayRange(500, 1500)">Nhanh</button>
+                  <button class="quick-btn" onclick="setDelayRange(1000, 4000)">Vừa</button>
+                  <button class="quick-btn" onclick="setDelayRange(5000, 15000)">Chậm</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tỷ lệ phân bố Profiles (%)</label>
+              <div class="weight-sliders" id="weightSliders">
+                <!-- Dynamically populated -->
+              </div>
+              <div class="weight-total" id="weightTotal">Tổng: <span>100</span>%</div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary btn-lg" id="btnStart" onclick="startBatch()">
+                <span>▶ Bắt đầu</span>
+              </button>
+              <button class="btn btn-danger btn-lg" id="btnStop" onclick="stopBatch()" disabled>
+                <span>⏹ Dừng</span>
+              </button>
+              <button class="btn btn-ghost" onclick="previewResponse()">
+                <span>👁 Preview</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-right">
+            <!-- Progress -->
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">📈 Tiến trình</h2></div>
+              <div class="progress-section">
+                <div class="progress-numbers">
+                  <span id="progCurrent">0</span> / <span id="progTotal">0</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+                  </div>
+                  <span class="progress-pct" id="progressPct">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live log -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🖥️ Live Log</h2>
+                <button class="btn-icon" onclick="clearLiveLog()">🗑️</button>
+              </div>
+              <div class="live-log" id="liveLog">
+                <div class="log-placeholder">Log sẽ xuất hiện khi batch chạy...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview modal -->
+        <div class="modal-overlay" id="previewModal" onclick="closePreview()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+              <h3>Preview Response</h3>
+              <button class="btn-icon" onclick="closePreview()">✕</button>
+            </div>
+            <div class="modal-body">
+              <div id="previewContent" class="preview-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── OPEN QUESTIONS TAB ── -->
+      <div class="tab-pane" id="tab-openq">
+        <div class="page-header">
+          <h1>Câu hỏi mở</h1>
+          <p class="page-subtitle">Nhập danh sách câu trả lời để random cho 2 câu hỏi mở</p>
+        </div>
+
+        <div class="openq-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">❓ Câu C1</h2>
+              <span class="badge">entry.1256152699</span>
+            </div>
+            <p class="openq-desc">Điều gì khiến bạn chần chừ khi quyết định mua đồ cũ/thrift?</p>
+            <textarea class="form-textarea" id="openQ1Text" placeholder="Mỗi dòng là 1 câu trả lời có thể random...&#10;Ví dụ:&#10;Lo ngại về vệ sinh không đảm bảo&#10;Không biết kênh mua uy tín&#10;Sợ chất lượng không như hình" rows="10"></textarea>
+            <div class="openq-count" id="q1Count">0 câu trả lời</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">❓ Câu C2</h2>
+              <span class="badge">entry.859624656</span>
+            </div>
+            <p class="openq-desc">Theo bạn, điều gì sẽ khiến sinh viên Gen Z cởi mở hơn với thời trang tuần hoàn?</p>
+            <textarea class="form-textarea" id="openQ2Text" placeholder="Mỗi dòng là 1 câu trả lời có thể random...&#10;Ví dụ:&#10;Nhiều shop thrift uy tín hơn&#10;Content review thực tế trên TikTok&#10;Cam kết đổi trả linh hoạt" rows="10"></textarea>
+            <div class="openq-count" id="q2Count">0 câu trả lời</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:1.5rem">
+          <button class="btn btn-primary" onclick="saveOpenAnswers()">💾 Lưu câu trả lời</button>
+          <button class="btn btn-ghost" onclick="loadOpenAnswers()">🔄 Tải lại từ server</button>
+        </div>
+
+        <div class="info-box" style="margin-top:1.5rem">
+          <strong>📌 Hướng dẫn:</strong> Mỗi dòng = 1 câu trả lời. Tool sẽ random 1 trong các câu này cho mỗi response. 
+          Nếu để trống, tool sẽ dùng câu trả lời mặc định phù hợp với từng profile.
+        </div>
+      </div>
+
+      <!-- ── LOGS TAB ── -->
+      <div class="tab-pane" id="tab-logs">
+        <div class="page-header">
+          <h1>Submission Logs</h1>
+          <p class="page-subtitle">Lịch sử tất cả các lần submit</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📋 Log chi tiết</h2>
+            <div class="header-actions">
+              <button class="btn btn-ghost btn-sm" onclick="exportLogs()">⬇ Export CSV</button>
+              <button class="btn btn-danger btn-sm" onclick="clearLogs()">🗑 Xóa log</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="log-table" id="logTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Thời gian</th>
+                  <th>Profile</th>
+                  <th>Kết quả</th>
+                  <th>Lỗi</th>
+                </tr>
+              </thead>
+              <tbody id="logBody">
+                <tr><td colspan="5" class="table-empty">Chưa có log</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "bbn-autofill",
+  "version": "1.0.0",
+  "description": "BBN Google Form Auto-Filler",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

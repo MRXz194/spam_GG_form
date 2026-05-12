@@ -1,0 +1,419 @@
+{
+  "profiles": [
+    {
+      "id": "p1",
+      "name": "Tín đồ thrift có ý thức môi trường",
+      "emoji": "🟢",
+      "color": "#22c55e",
+      "description": "Sinh viên nữ, 2001-2002, ĐH công lập, đã mua thrift nhiều lần",
+      "weight": 30,
+      "demographics": {
+        "isSinhVien": "Có",
+        "namSinh": [
+          2001,
+          2002
+        ],
+        "gioiTinh": [
+          "Nữ"
+        ],
+        "truong": [
+          "Đại học công lập"
+        ],
+        "khuVuc": [
+          "Khu vực phía Tây: Cầu Giấy, Nam Từ Liêm, Bắc Từ Liêm, Thanh Xuân",
+          "Khu vực phía Đông/Nam: Long Biên, Hoàng Mai, Gia Lâm, Hà Đông",
+          "Khu vực trung tâm: Hoàn Kiếm, Ba Đình, Đống Đa, Hai Bà Trưng"
+        ],
+        "thuNhap": [
+          "3–6 triệu đồng"
+        ],
+        "tanSuatMua": [
+          "2–3 lần/tháng",
+          "Khoảng 1 lần/tháng"
+        ],
+        "daTungDung": [
+          [
+            "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok",
+            "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác",
+            "Mua đồ si/đồ thrift/đồ second-hand tại cửa hàng"
+          ],
+          [
+            "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok",
+            "Mua đồ si/đồ thrift/đồ second-hand tại cửa hàng"
+          ],
+          [
+            "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác",
+            "Mua đồ si/đồ thrift/đồ second-hand tại cửa hàng",
+            "Trao đổi quần áo/phụ kiện với người khác"
+          ]
+        ],
+        "kenhTimKiem": [
+          [
+            "TikTok/Instagram",
+            "Facebook/Zalo"
+          ],
+          [
+            "TikTok/Instagram",
+            "Shopee/Chợ Tốt/sàn thương mại điện tử"
+          ],
+          [
+            "TikTok/Instagram",
+            "Facebook/Zalo",
+            "Shopee/Chợ Tốt/sàn thương mại điện tử"
+          ]
+        ]
+      },
+      "likert": {
+        "KNO": [
+          4,
+          5
+        ],
+        "ENV": [
+          4,
+          5
+        ],
+        "ECO": [
+          4,
+          5
+        ],
+        "TRU": [
+          4,
+          5
+        ],
+        "RISK": [
+          1,
+          2
+        ],
+        "ATT": [
+          4,
+          5
+        ],
+        "SN": [
+          3,
+          4
+        ],
+        "DIG": [
+          4,
+          5
+        ],
+        "UNI": [
+          4,
+          5
+        ],
+        "PBC": [
+          4,
+          5
+        ],
+        "INT": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Sinh viên tiết kiệm nhưng còn nghi ngờ",
+      "emoji": "🟡",
+      "color": "#eab308",
+      "description": "Sinh viên nam, 2002-2003, ĐH tư thục, chưa từng thrift",
+      "weight": 20,
+      "demographics": {
+        "isSinhVien": "Có",
+        "namSinh": [
+          2002,
+          2003
+        ],
+        "gioiTinh": [
+          "Nam"
+        ],
+        "truong": [
+          "Đại học tư thục"
+        ],
+        "khuVuc": [
+          "Khu vực phía Đông/Nam: Long Biên, Hoàng Mai, Gia Lâm, Hà Đông",
+          "Khu vực phía Tây: Cầu Giấy, Nam Từ Liêm, Bắc Từ Liêm, Thanh Xuân"
+        ],
+        "thuNhap": [
+          "Dưới 3 triệu đồng"
+        ],
+        "tanSuatMua": [
+          "Hiếm khi hoặc gần như không mua",
+          "Khoảng 1 lần/tháng"
+        ],
+        "daTungDung": [
+          [
+            "Chưa từng sử dụng hình thức nào ở trên"
+          ],
+          [
+            "Chưa từng sử dụng hình thức nào ở trên"
+          ]
+        ],
+        "kenhTimKiem": [
+          [
+            "Facebook/Zalo"
+          ],
+          [
+            "TikTok/Instagram"
+          ],
+          [
+            "Chưa từng mua/sử dụng"
+          ]
+        ]
+      },
+      "likert": {
+        "KNO": [
+          2,
+          3
+        ],
+        "ENV": [
+          2,
+          3
+        ],
+        "ECO": [
+          4,
+          5
+        ],
+        "TRU": [
+          2,
+          3
+        ],
+        "RISK": [
+          4,
+          5
+        ],
+        "ATT": [
+          2,
+          3
+        ],
+        "SN": [
+          2,
+          3
+        ],
+        "DIG": [
+          2,
+          3
+        ],
+        "UNI": [
+          2,
+          3
+        ],
+        "PBC": [
+          1,
+          2
+        ],
+        "INT": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Gen Z theo trend mạng xã hội",
+      "emoji": "🔵",
+      "color": "#3b82f6",
+      "description": "Sinh viên nữ, 2003-2004, ĐH công lập, mua qua TikTok/Instagram",
+      "weight": 30,
+      "demographics": {
+        "isSinhVien": "Có",
+        "namSinh": [
+          2003,
+          2004
+        ],
+        "gioiTinh": [
+          "Nữ"
+        ],
+        "truong": [
+          "Đại học công lập",
+          "Đại học tư thục"
+        ],
+        "khuVuc": [
+          "Khu vực trung tâm: Hoàn Kiếm, Ba Đình, Đống Đa, Hai Bà Trưng",
+          "Khu vực phía Tây: Cầu Giấy, Nam Từ Liêm, Bắc Từ Liêm, Thanh Xuân"
+        ],
+        "thuNhap": [
+          "3–6 triệu đồng"
+        ],
+        "tanSuatMua": [
+          "2–3 lần/tháng",
+          "Khoảng 1 lần/tháng"
+        ],
+        "daTungDung": [
+          [
+            "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok",
+            "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác"
+          ],
+          [
+            "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok"
+          ],
+          [
+            "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác"
+          ]
+        ],
+        "kenhTimKiem": [
+          [
+            "TikTok/Instagram",
+            "Facebook/Zalo"
+          ],
+          [
+            "TikTok/Instagram"
+          ],
+          [
+            "TikTok/Instagram",
+            "Shopee/Chợ Tốt/sàn thương mại điện tử"
+          ]
+        ]
+      },
+      "likert": {
+        "KNO": [
+          3,
+          4
+        ],
+        "ENV": [
+          3,
+          3
+        ],
+        "ECO": [
+          3,
+          4
+        ],
+        "TRU": [
+          3,
+          4
+        ],
+        "RISK": [
+          2,
+          3
+        ],
+        "ATT": [
+          3,
+          4
+        ],
+        "SN": [
+          4,
+          5
+        ],
+        "DIG": [
+          4,
+          5
+        ],
+        "UNI": [
+          4,
+          5
+        ],
+        "PBC": [
+          3,
+          4
+        ],
+        "INT": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Người trung lập, chưa quyết định",
+      "emoji": "🟠",
+      "color": "#f97316",
+      "description": "Sinh viên, 2001-2002, cao đẳng, đã thrift 1-2 lần",
+      "weight": 20,
+      "demographics": {
+        "isSinhVien": "Có",
+        "namSinh": [
+          2001,
+          2003
+        ],
+        "gioiTinh": [
+          "Nam",
+          "Nữ"
+        ],
+        "truong": [
+          "Cao đẳng"
+        ],
+        "khuVuc": [
+          "Khu vực phía Tây: Cầu Giấy, Nam Từ Liêm, Bắc Từ Liêm, Thanh Xuân",
+          "Khu vực phía Đông/Nam: Long Biên, Hoàng Mai, Gia Lâm, Hà Đông"
+        ],
+        "thuNhap": [
+          "3–6 triệu đồng",
+          "Dưới 3 triệu đồng"
+        ],
+        "tanSuatMua": [
+          "Khoảng 1 lần/tháng",
+          "Hiếm khi hoặc gần như không mua"
+        ],
+        "daTungDung": [
+          [
+            "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok"
+          ],
+          [
+            "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác"
+          ],
+          [
+            "Chưa từng sử dụng hình thức nào ở trên"
+          ]
+        ],
+        "kenhTimKiem": [
+          [
+            "Facebook/Zalo",
+            "Shopee/Chợ Tốt/sàn thương mại điện tử"
+          ],
+          [
+            "TikTok/Instagram",
+            "Facebook/Zalo"
+          ],
+          [
+            "Chưa từng mua/sử dụng"
+          ]
+        ]
+      },
+      "likert": {
+        "KNO": [
+          3,
+          4
+        ],
+        "ENV": [
+          2,
+          3
+        ],
+        "ECO": [
+          3,
+          4
+        ],
+        "TRU": [
+          3,
+          3
+        ],
+        "RISK": [
+          2,
+          4
+        ],
+        "ATT": [
+          3,
+          3
+        ],
+        "SN": [
+          2,
+          4
+        ],
+        "DIG": [
+          3,
+          4
+        ],
+        "UNI": [
+          2,
+          4
+        ],
+        "PBC": [
+          2,
+          4
+        ],
+        "INT": [
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}

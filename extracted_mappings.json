@@ -1,0 +1,135 @@
+{
+  "entries": {
+    "IS_SINH_VIEN": "entry.859624656",
+    "NAM_SINH": "entry.741848526",
+    "GIOI_TINH": "entry.799873915",
+    "TRUONG": "entry.496832596",
+    "KHU_VUC": "entry.254869487",
+    "THU_NHAP": "entry.2026182688",
+    "TAN_SUAT_MUA": "entry.333207981",
+    "DA_TUNG_DUNG": "entry.98606243",
+    "KENH_TIM_KIEM": "entry.20804400",
+    "OPEN1": "entry.1256152699"
+  },
+  "options": {
+    "GIOI_TINH": [
+      "Nam",
+      "Nữ",
+      "Khác",
+      "Không muốn trả lời"
+    ],
+    "TRUONG": [
+      "Đại học công lập",
+      "Đại học tư thục",
+      "Cao đẳng",
+      "Khác"
+    ],
+    "KHU_VUC": [
+      "Khu vực trung tâm: Hoàn Kiếm, Ba Đình, Đống Đa, Hai Bà Trưng",
+      "Khu vực phía Tây: Cầu Giấy, Nam Từ Liêm, Bắc Từ Liêm, Thanh Xuân",
+      "Khu vực phía Đông/Nam: Long Biên, Hoàng Mai, Gia Lâm, Hà Đông",
+      "Huyện ngoại thành",
+      "Khác"
+    ],
+    "THU_NHAP": [
+      "Dưới 3 triệu đồng",
+      "3–6 triệu đồng",
+      "Trên 6–10 triệu đồng",
+      "Trên 10 triệu đồng",
+      "Không muốn trả lời"
+    ],
+    "TAN_SUAT_MUA": [
+      "Hiếm khi hoặc gần như không mua",
+      "Vài tháng một lần",
+      "Khoảng 1 lần/tháng",
+      "2–3 lần/tháng",
+      "Hơn 3 lần/tháng"
+    ],
+    "DA_TUNG_DUNG": [
+      "Mua đồ si/đồ thrift/đồ second-hand tại cửa hàng",
+      "Mua đồ cũ qua Facebook, Zalo, Instagram, TikTok",
+      "Mua đồ cũ qua sàn/nền tảng như Shopee, Chợ Tốt hoặc app khác",
+      "Trao đổi quần áo/phụ kiện với người khác",
+      "Thuê quần áo/phụ kiện",
+      "Sửa chữa/làm mới quần áo cũ để tiếp tục sử dụng",
+      "Chưa từng sử dụng hình thức nào ở trên"
+    ],
+    "KENH_TIM_KIEM": [
+      "Cửa hàng offline",
+      "Facebook/Zalo",
+      "TikTok/Instagram",
+      "Shopee/Chợ Tốt/sàn thương mại điện tử",
+      "Bạn bè/người quen giới thiệu",
+      "Hội nhóm trao đổi/mua bán đồ cũ",
+      "Chưa từng mua/sử dụng"
+    ]
+  },
+  "likertGroups": {
+    "KNO": [
+      "entry.1649442469",
+      "entry.1807090098",
+      "entry.1413820446",
+      "entry.223069934"
+    ],
+    "ENV": [
+      "entry.1399023153",
+      "entry.355934408",
+      "entry.629891471",
+      "entry.1167205811"
+    ],
+    "ECO": [
+      "entry.1641789871",
+      "entry.1440750140",
+      "entry.272988041",
+      "entry.2030534935"
+    ],
+    "TRU": [
+      "entry.1380805790",
+      "entry.2139735432",
+      "entry.2080618765",
+      "entry.514408111"
+    ],
+    "RISK": [
+      "entry.1066635317",
+      "entry.2082788570",
+      "entry.469204157",
+      "entry.536231182"
+    ],
+    "ATT": [
+      "entry.170330108",
+      "entry.1689713540",
+      "entry.271277725",
+      "entry.1591086710"
+    ],
+    "SN": [
+      "entry.2073495303",
+      "entry.1351188575",
+      "entry.765243740",
+      "entry.1634519395"
+    ],
+    "DIG": [
+      "entry.531997947",
+      "entry.240443559",
+      "entry.802226887",
+      "entry.693068880"
+    ],
+    "UNI": [
+      "entry.1217642570",
+      "entry.247456635",
+      "entry.514207268",
+      "entry.1489487562"
+    ],
+    "PBC": [
+      "entry.1607342105",
+      "entry.478043345",
+      "entry.1095696710",
+      "entry.945965431"
+    ],
+    "INT": [
+      "entry.1457230964",
+      "entry.1633405002",
+      "entry.701149799",
+      "entry.1695904094"
+    ]
+  }
+}
