@@ -69,6 +69,26 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const method = req.method;
 
+  // ── Auth Check ──
+  const USERNAME = process.env.AUTH_USER || "admin";
+  const PASSWORD = process.env.AUTH_PASS || "buncute";
+  const auth = req.headers.authorization;
+
+  if (!auth) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="BBN AutoFill Tool"');
+    res.writeHead(401);
+    res.end("Authentication required");
+    return;
+  }
+
+  const [user, pass] = Buffer.from(auth.split(" ")[1], "base64").toString().split(":");
+  if (user !== USERNAME || pass !== PASSWORD) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="BBN AutoFill Tool"');
+    res.writeHead(401);
+    res.end("Invalid credentials");
+    return;
+  }
+
   // CORS headers
   const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
